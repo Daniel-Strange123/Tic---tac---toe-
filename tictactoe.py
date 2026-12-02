@@ -115,8 +115,7 @@ def isBoardfull():
    for i in range(1,10):
        if isSpacefree (board, i):
            return False
-       else:
-           return True
+   return True
        
        
 
@@ -145,13 +144,11 @@ while True:
             else:
                 if isBoardfull():
                     gameboard(board)
-                    game_is_in_progress = False
                     print("The game is a tie")
                     game_is_in_progress = False
                 else:
                     Turn = 'computer'
         else:
-            Turn == 'computer'
             print("computer is thinking") 
             gameboard(board)
             move = get_computer_move(board,computerLetter)
@@ -164,7 +161,6 @@ while True:
             else:
                 if isBoardfull():
                    gameboard(board)
-                   game_is_in_progress = False
                    print("The game is a tie")
                    game_is_in_progress = False
                 else:
