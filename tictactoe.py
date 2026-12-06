@@ -1,4 +1,5 @@
 import random
+import time
 
 board = [" ", " ", " ", " ", " ",
          " ", " ", " ", " ", " "]
@@ -63,7 +64,12 @@ def get_player_move(board):
     while move not in '1 2 3 4 5 6 7 8 9'.split() or not isSpacefree(board,move):
         print("Make a move. (1-9)") 
         move = input()
-    return int(move)
+        if move not in '1 2 3 4 5 6 7 8 9'.split() or not isSpacefree(board,move):
+            print("Invalid move!")
+        else:
+         return int(move)
+ 
+
     
 def random_move(board, movelist):
     possible_moves = []
@@ -123,6 +129,16 @@ def isBoardfull():
 print("Hello user, can i get your name?")
 name = input("input your name: ")
 print(f"Alright {name}, Welcome to the ultimate tictactoe game.....")
+print("Use the numbered grid below as a reference when selecting your moves.")
+print("Each number corresponds to a position on the actual game board.")
+print(' 7 ' + board[7] + ' | 8 ' + board[8] 
++ ' | 9 ' +board[9])
+print('---------------')
+print(' 4 ' + board[4] + ' | 5 ' + board[5] + 
+' | 6 ' +board[6])
+print('---------------')
+print(' 1 ' + board[1] + ' | 2 ' + board[2] + 
+' | 3 ' +board[3])
 
 while True:
     board = [' ']*10
@@ -152,6 +168,8 @@ while True:
             print("computer is thinking") 
             gameboard(board)
             move = get_computer_move(board,computerLetter)
+            print("computer is thinking...")
+            time.sleep(2)
             print("DEBUG: Computer move is:", repr(move))
             make_move(board,computerLetter,move )
             if winner(board, computerLetter):
